@@ -72,29 +72,34 @@ const isSpinning = ref(false)
 const spinDuration = ref(4)
 const targetAngle = ref(45)
 
+const Z1_range = 3
+const Z2_range = 8.5
+const Z3_range = 14.5
+
+
 const zone2Path = computed(() => {
   const c = targetAngle.value - 90
-  return describeArc(CENTER, CENTER, RADIUS, c - 7.5, c + 7.5)
+  return describeArc(CENTER, CENTER, RADIUS, c - Z3_range, c + Z3_range)
 })
 const zone3Path = computed(() => {
   const c = targetAngle.value - 90
-  return describeArc(CENTER, CENTER, RADIUS, c - 4.5, c + 4.5)
+  return describeArc(CENTER, CENTER, RADIUS, c - Z2_range, c + Z2_range)
 })
 const zone4Path = computed(() => {
   const c = targetAngle.value - 90
-  return describeArc(CENTER, CENTER, RADIUS, c - 2, c + 2)
+  return describeArc(CENTER, CENTER, RADIUS, c - Z1_range, c + Z1_range)
 })
 const zone2PathOpp = computed(() => {
   const c = targetAngle.value - 90 + 180
-  return describeArc(CENTER, CENTER, RADIUS, c - 7.5, c + 7.5)
+  return describeArc(CENTER, CENTER, RADIUS, c - Z3_range, c + Z3_range)
 })
 const zone3PathOpp = computed(() => {
   const c = targetAngle.value - 90 + 180
-  return describeArc(CENTER, CENTER, RADIUS, c - 4.5, c + 4.5)
+  return describeArc(CENTER, CENTER, RADIUS, c - Z2_range, c + Z2_range)
 })
 const zone4PathOpp = computed(() => {
   const c = targetAngle.value - 90 + 180
-  return describeArc(CENTER, CENTER, RADIUS, c - 2, c + 2)
+  return describeArc(CENTER, CENTER, RADIUS, c - Z1_range, c + Z1_range)
 })
 
 function describeArc(cx: number, cy: number, r: number, startDeg: number, endDeg: number): string {
